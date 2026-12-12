@@ -1,0 +1,30 @@
+{
+    "name": "csdw-official",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "node server/index.mjs",
+        "build": "pnpm run build:client && pnpm run build:server",
+        "build:client": "vite build --outDir dist/client",
+        "build:server": "vite build --ssr src/entry-server.ts --outDir dist/server",
+        "preview": "cross-env NODE_ENV=production node server/index.mjs",
+        "typecheck": "vue-tsc --noEmit",
+        "lint": "oxlint",
+        "format": "oxfmt --write",
+        "format:check": "oxfmt --check"
+    },
+    "dependencies": {
+        "vue": "^3.5.13"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.0",
+        "@vitejs/plugin-vue": "^5.2.1",
+        "cross-env": "^7.0.3",
+        "oxfmt": "^0.82.0",
+        "oxlint": "^1.97.0",
+        "typescript": "^5.7.2",
+        "vite": "^6.0.0",
+        "vite-tsconfig-paths": "^6.1.1",
+        "vue-tsc": "^2.1.10"
+    }
+}
