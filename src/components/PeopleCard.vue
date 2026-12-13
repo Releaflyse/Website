@@ -5,6 +5,7 @@ import path from "path-browserify";
 import ContactMethod from './ContactMethod.vue';
 
 defineProps<{ people: People, index: number }>();
+const emit = defineEmits(["select"]);
 const avatars = Object.fromEntries(
 	Object
 		.entries(import.meta.glob("../assets/peoples/*", { eager: true }))
@@ -18,7 +19,7 @@ const avatars = Object.fromEntries(
 );
 </script>
 <template>
-	<div class="people" :style="{ '--i': index }">
+	<div class="people" :style="{ '--i': index }" @click="emit('select')">
 		<a class="website" :href="`https://${people.website}`" target="_blank" v-if="people.website">
 			{{ people.website }}
 		</a>
@@ -38,8 +39,7 @@ const avatars = Object.fromEntries(
 </template>
 <style scoped>
 .people {
-	--i: 0;
-	--c: translate(-50%, -50%) rotate(calc(15deg * var(--i)));
+	--c: translate(-50%, -50%);
 	display: inline-flex;
 	border-radius: 15px;
 	padding: 20px;
@@ -52,13 +52,13 @@ const avatars = Object.fromEntries(
 	position: absolute;
 	box-shadow: 3px 3px rgb(100, 100, 100);
 	transition: all 0.2s ease-out;
-	transform: scale(1);
-	transform: var(--c) scale(1);
+	transform: var(--c) scale(1) translateY(0);
+	transition: all .2s ease-out;
 }
 
 .people:hover {
 	box-shadow: 3px 3px rgb(100, 100, 100), 0 0 15px rgb(28, 28, 28);
-	transform: var(--c) scale(1.02);
+	transform: var(--c) scale(1.05) translateY(60px);
 }
 
 .contacts {
@@ -73,6 +73,7 @@ const avatars = Object.fromEntries(
 	top: 20px;
 	font-size: 12px;
 	color: gray;
+	width: fit-content;
 }
 
 .website:hover {

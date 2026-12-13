@@ -17,6 +17,6 @@ export default [
 	{
 		name: "people.gz.name",
 		avatar: "gz.jpg",
-		jobs: ["job.designer", "job.manager"]
+		jobs: ["job.designer", "job.manager", "job.text"]
 	},
 ] satisfies People[];
