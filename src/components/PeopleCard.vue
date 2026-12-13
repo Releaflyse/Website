@@ -60,6 +60,8 @@ const avatars = Object.fromEntries(
 
 .contacts {
 	margin-top: auto;
+	display: flex;
+	gap: 5px;
 }
 
 .website {

@@ -7,6 +7,6 @@ export default [
 		jobs: ["job.programming", "job.fullstack"],
 		website: "fshrimp.top",
 		desc: "people.fs.desc",
-		contacts: ["https://x.com/fallingshrimp"]
+		contacts: ["https://x.com/fallingshrimp", "https://qm.qq.com/q/la3oKsfZaS"]
 	}
 ] satisfies People[];
