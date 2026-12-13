@@ -2,6 +2,7 @@
 import { tr } from '@l10n';
 import { People } from 'src/lib/structs';
 import path from "path-browserify";
+import ContactMethod from './ContactMethod.vue';
 
 defineProps<{ people: People }>();
 const avatars = Object.fromEntries(
@@ -28,7 +29,10 @@ const avatars = Object.fromEntries(
 				<span class="name">{{ tr({ key: people.name }) }}</span>
 				<span class="job">{{people.jobs.map(key => tr({ key })).join(" / ")}}</span>
 			</div>
-			<div class="desc">{{ tr({ key: people.desc }) }}</div>
+			<div class="desc" v-if="people.desc">{{ tr({ key: people.desc }) }}</div>
+		</div>
+		<div class="contacts">
+			<ContactMethod v-if="people.contacts" v-for="url in people.contacts" :url="url" />
 		</div>
 	</div>
 </template>
@@ -37,13 +41,25 @@ const avatars = Object.fromEntries(
 	display: inline-flex;
 	border-radius: 15px;
 	padding: 20px;
-	background-color: rgba(0, 0, 0, 0.2);
+	background-color: rgb(43, 43, 43);
 	justify-content: center;
+	flex-direction: column;
 	align-items: center;
 	width: 275px;
 	height: 400px;
 	position: relative;
-	box-shadow: 2px 2px rgb(77, 77, 77), 2px 2px 15px rgb(23, 23, 23);
+	box-shadow: 3px 3px rgb(100, 100, 100);
+	transition: all 0.2s ease-out;
+	transform: scale(1);
+}
+
+.people:hover {
+	box-shadow: 3px 3px rgb(100, 100, 100), 0 0 15px rgb(28, 28, 28);
+	transform: scale(1.02);
+}
+
+.contacts {
+	margin-top: auto;
 }
 
 .website {
@@ -61,14 +77,19 @@ const avatars = Object.fromEntries(
 .hole {
 	position: absolute;
 	left: 50%;
-	transform: translateX(-50%);
+	transform: translateX(-50%) scale(1);
 	top: 20px;
 	width: 20px;
 	height: 20px;
 	border-radius: 50%;
 	border: 2px solid white;
-	box-shadow: 2px 1px 0 rgb(100, 100, 100);
 	background-color: black;
+	transition: all 0.2s ease-out;
+}
+
+.hole:hover {
+	box-shadow: 0 0 10px white;
+	transform: translateX(-50%) scale(1.1);
 }
 
 .info {
@@ -76,6 +97,7 @@ const avatars = Object.fromEntries(
 	flex-direction: column;
 	align-items: center;
 	gap: 15px;
+	margin-top: auto;
 }
 
 .text {

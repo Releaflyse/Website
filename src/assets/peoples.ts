@@ -6,6 +6,7 @@ export default [
 		avatar: "fs.jpg",
 		jobs: ["job.programming", "job.fullstack"],
 		website: "fshrimp.top",
-		desc: "people.fs.desc"
+		desc: "people.fs.desc",
+		contacts: ["https://x.com/fallingshrimp"]
 	}
 ] satisfies People[];
