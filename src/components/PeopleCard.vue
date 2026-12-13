@@ -4,7 +4,7 @@ import { People } from 'src/lib/structs';
 import path from "path-browserify";
 import ContactMethod from './ContactMethod.vue';
 
-defineProps<{ people: People }>();
+defineProps<{ people: People, index: number }>();
 const avatars = Object.fromEntries(
 	Object
 		.entries(import.meta.glob("../assets/peoples/*", { eager: true }))
@@ -18,7 +18,7 @@ const avatars = Object.fromEntries(
 );
 </script>
 <template>
-	<div class="people">
+	<div class="people" :style="{ '--i': index }">
 		<a class="website" :href="`https://${people.website}`" target="_blank" v-if="people.website">
 			{{ people.website }}
 		</a>
@@ -38,6 +38,8 @@ const avatars = Object.fromEntries(
 </template>
 <style scoped>
 .people {
+	--i: 0;
+	--c: translate(-50%, -50%) rotate(calc(15deg * var(--i)));
 	display: inline-flex;
 	border-radius: 15px;
 	padding: 20px;
@@ -47,15 +49,16 @@ const avatars = Object.fromEntries(
 	align-items: center;
 	width: 275px;
 	height: 400px;
-	position: relative;
+	position: absolute;
 	box-shadow: 3px 3px rgb(100, 100, 100);
 	transition: all 0.2s ease-out;
 	transform: scale(1);
+	transform: var(--c) scale(1);
 }
 
 .people:hover {
 	box-shadow: 3px 3px rgb(100, 100, 100), 0 0 15px rgb(28, 28, 28);
-	transform: scale(1.02);
+	transform: var(--c) scale(1.02);
 }
 
 .contacts {
@@ -144,7 +147,7 @@ const avatars = Object.fromEntries(
 	width: 100px;
 	height: 100px;
 	border-radius: 50%;
-	box-shadow: 0 0 10 black;
+	box-shadow: 0 0 10px rgba(255, 255, 255, 0.537);
 	object-fit: cover;
 }
 </style>

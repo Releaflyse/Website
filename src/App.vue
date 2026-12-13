@@ -8,15 +8,21 @@ if (!import.meta.env.SSR) {
 }
 </script>
 <template>
-	<div class="bg">
-		<PeopleCard v-for="people in peoples" :people="people" />
+	<div class="peoples">
+		<div class="anch">
+			<PeopleCard v-for="people, i in peoples" :people="people" :index="i" />
+		</div>
 	</div>
 </template>
 <style scoped>
-.bg {
+.peoples {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	height: 100vh;
+}
+
+.anch {
+	position: relative;
 }
 </style>
