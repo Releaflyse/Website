@@ -8,5 +8,19 @@
 }
 
 body {
-	background-color: rgb(30, 30, 30);
+	background-color: rgb(48, 48, 48);
+	/* background-color: black; */
+}
+
+a:link,
+a:visited {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:active {
+	text-decoration: underline;
 }

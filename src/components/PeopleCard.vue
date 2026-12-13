@@ -18,7 +18,10 @@ const avatars = Object.fromEntries(
 </script>
 <template>
 	<div class="people">
-		<span class="website" v-if="people.website">{{ people.website }}</span>
+		<a class="website" :href="`https://${people.website}`" target="_blank" v-if="people.website">
+			{{ people.website }}
+		</a>
+		<span class="hole"></span>
 		<div class="info">
 			<img class="avatar" :src="avatars[people.avatar]">
 			<div class="text">
@@ -40,6 +43,7 @@ const avatars = Object.fromEntries(
 	width: 275px;
 	height: 400px;
 	position: relative;
+	box-shadow: 2px 2px rgb(77, 77, 77), 2px 2px 15px rgb(23, 23, 23);
 }
 
 .website {
@@ -48,6 +52,23 @@ const avatars = Object.fromEntries(
 	top: 20px;
 	font-size: 12px;
 	color: gray;
+}
+
+.website:hover {
+	cursor: pointer;
+}
+
+.hole {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	top: 20px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	border: 2px solid white;
+	box-shadow: 2px 1px 0 rgb(100, 100, 100);
+	background-color: black;
 }
 
 .info {
