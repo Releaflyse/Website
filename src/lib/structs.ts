@@ -1,6 +1,9 @@
-import { TranslateKeys } from "@l10n";
+import { ConstrainKey } from "@l10n";
 
 export interface People {
-	name: TranslateKeys;
+	name: ConstrainKey<"people.", ".name">;
 	avatar: string;
+	desc: ConstrainKey<"people.", ".desc">;
+	jobs: ConstrainKey<"job.">[];
+	website: string;
 }

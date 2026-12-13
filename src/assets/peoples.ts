@@ -3,6 +3,9 @@ import { People } from "src/lib/structs";
 export default [
 	{
 		name: "people.fs.name",
-		avatar: ""
+		avatar: "fs.jpg",
+		jobs: ["job.programming", "job.fullstack"],
+		website: "fshrimp.top",
+		desc: "people.fs.desc"
 	}
 ] satisfies People[];
