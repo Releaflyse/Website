@@ -7,7 +7,10 @@ const iconType = computed(() => new URL(props.url).hostname);
 const cast: Record<string, string> = {
 	"x.com": "x.ico",
 	"qm.qq.com": "qq.png",
-	"github.com": "gh.svg"
+	"github.com": "gh.svg",
+	"www.douyin.com": "dy.png",
+	"space.bilibili.com": "bl.ico",
+	"t.me": "tg.png"
 };
 const iconUrls = Object.fromEntries(
 	Object.entries(import.meta.glob("../assets/platforms/*", { eager: true }))

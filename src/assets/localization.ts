@@ -11,9 +11,9 @@ export default {
 		"people.fs.name": "陨落基围虾",
 		"people.fs.desc": "好看的皮囊千篇一律，有趣的灵魂万里挑一。",
 		"people.gz.name": "果子",
-		"people.gz.desc": "...",
+		"people.gz.desc": "玩法策划顶尖，擅长设定和玩法强结合",
 		"people.w9.name": "星期九",
-		"people.w9.desc": "...",
+		"people.w9.desc": "擅长画少女",
 	},
 	en: {
 		$: "",
