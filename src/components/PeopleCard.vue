@@ -1,12 +1,7 @@
-<script lang="ts" setup>
-import { tr } from '@l10n';
-import { People } from 'src/lib/structs';
+<script lang="ts">
 import path from "path-browserify";
-import ContactMethod from './ContactMethod.vue';
 
-defineProps<{ people: People, index: number }>();
-const emit = defineEmits(["select"]);
-const avatars = Object.fromEntries(
+const avatarMap = Object.fromEntries(
 	Object
 		.entries(import.meta.glob("../assets/peoples/*", { eager: true }))
 		.map(([key, mod]) => {
@@ -17,6 +12,15 @@ const avatars = Object.fromEntries(
 			]
 		})
 );
+</script>
+<script lang="ts" setup>
+import { tr } from '@l10n';
+import { People } from 'src/lib/structs';
+import ContactMethod from './ContactMethod.vue';
+
+defineProps<{ people: People, index: number }>();
+const emit = defineEmits(["select"]);
+const avatars = avatarMap;
 </script>
 <template>
 	<div class="people" :style="{ '--i': index }" @click="emit('select')">
@@ -50,15 +54,17 @@ const avatars = Object.fromEntries(
 	width: 275px;
 	height: 400px;
 	position: absolute;
-	box-shadow: 3px 3px rgb(100, 100, 100);
-	transition: all 0.2s ease-out;
+	box-shadow: none;
 	transform: var(--c) scale(1) translateY(0);
-	transition: all .2s ease-out;
+	transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+	will-change: transform;
+	border: transparent 3px solid;
 }
 
 .people:hover {
-	box-shadow: 3px 3px rgb(100, 100, 100), 0 0 15px rgb(28, 28, 28);
+	box-shadow: 10px 10px 20px rgb(28, 28, 28);
 	transform: var(--c) scale(1.05) translateY(60px);
+	border-color: white;
 }
 
 .contacts {
@@ -90,7 +96,7 @@ const avatars = Object.fromEntries(
 	border-radius: 50%;
 	border: 2px solid white;
 	background-color: black;
-	transition: all 0.2s ease-out;
+	transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 
 .hole:hover {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import PeopleCard from "./components/PeopleCard.vue";
 import peoples from "./assets/peoples";
 
@@ -7,30 +7,54 @@ if (!import.meta.env.SSR) {
 	window.lang = ref("zh-cn");
 }
 
-const MAXANGLE = 90;
-const offset = ref(15);
-const dragging = ref(false);
+let offset = 15;
+let dragging = false;
+let frame = 0;
+const root = ref<HTMLElement>();
+const anchor = ref<HTMLElement>();
+
+function renderOffset() {
+	frame = 0;
+	anchor.value?.style.setProperty("--o", `${offset}deg`);
+}
+
+function onMouseDown(e: MouseEvent) {
+	e.preventDefault();
+	dragging = true;
+	root.value?.classList.add("dragging");
+}
+
+function onMouseUp(e: MouseEvent) {
+	if (!dragging) return;
+	e.preventDefault();
+	dragging = false;
+	root.value?.classList.remove("dragging");
+}
+
+function onMouseMove(e: MouseEvent) {
+	if (!dragging) return;
+	offset -= e.movementX * 0.1;
+	if (!frame) frame = requestAnimationFrame(renderOffset);
+}
 
 onMounted(() => {
-	window.addEventListener("mousedown", e => {
-		e.preventDefault();
-		dragging.value = true;
-	});
-	window.addEventListener("mouseup", e => {
-		e.preventDefault();
-		dragging.value = false;
-	});
-	window.addEventListener("mousemove", e => {
-		if (!dragging.value) return;
-		offset.value = Math.min(MAXANGLE, offset.value - e.movementX * 0.1);
-	});
+	renderOffset();
+	window.addEventListener("mousedown", onMouseDown);
+	window.addEventListener("mouseup", onMouseUp);
+	window.addEventListener("mousemove", onMouseMove);
+});
+
+onUnmounted(() => {
+	cancelAnimationFrame(frame);
+	window.removeEventListener("mousedown", onMouseDown);
+	window.removeEventListener("mouseup", onMouseUp);
+	window.removeEventListener("mousemove", onMouseMove);
 });
 </script>
 <template>
-	<div class="peoples">
-		<div class="anchor">
-			<div v-for="people, i in peoples" class="tracker"
-				:style="{ '--i': i, '--o': `${offset}deg`, '--d': `${MAXANGLE / (peoples.length - 1)}deg` }">
+	<div class="peoples" ref="root">
+		<div class="anchor" ref="anchor" :style="{ '--d': `${360 / (peoples.length - 1)}deg` }">
+			<div v-for="people, i in peoples" class="tracker" :style="{ '--i': i }">
 				<PeopleCard :people="people" :index="i" />
 			</div>
 			<div class="line"></div>
@@ -46,8 +70,12 @@ onMounted(() => {
 	overflow: hidden;
 }
 
+.peoples.dragging :deep(.people) {
+	pointer-events: none;
+}
+
 .line {
-	--e: 370px;
+	--e: 1175px;
 	border: rgb(255, 255, 255) 10px solid;
 	position: absolute;
 	left: 0;
@@ -57,6 +85,8 @@ onMounted(() => {
 	height: calc(var(--r) + var(--e));
 	border-radius: 50%;
 	animation: breath infinite 3s linear;
+	will-change: opacity;
+	pointer-events: none;
 }
 
 @keyframes breath {
@@ -74,15 +104,20 @@ onMounted(() => {
 }
 
 .anchor {
-	--r: 700px;
+	--r: 1500px;
+	--o: 0deg;
+	--d: 0deg;
 	transform: translateY(calc(var(--r) * -1));
 }
 
 .tracker {
 	--i: 0;
-	--o: 0deg;
-	--d: 0deg;
 	position: relative;
 	transform: rotate(calc(var(--i) * var(--d) + var(--o))) translateY(var(--r));
+	will-change: transform;
+}
+
+.tracker:hover {
+	z-index: 1;
 }
 </style>
